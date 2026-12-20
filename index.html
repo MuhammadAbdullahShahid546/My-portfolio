@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Muhammad Abdullah Shahid — Full-Stack Web Developer Portfolio." />
+  <title>Muhammad Abdullah Shahid — Full-Stack Web Developer</title>
+
+  <!-- Google Fonts: Montserrat / Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Interactive Particle Network Background -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="nav-logo" aria-label="Muhammad Abdullah Shahid Home">
+        <!-- Geometric Layered Logo -->
+        <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M20 5L6 32H14.5L20 21L25.5 32H34L20 5Z" fill="#5472E4"/>
+          <path d="M20 15L13 32H20.5L24.5 23.5L20 15Z" fill="#829BFF" opacity="0.85"/>
+        </svg>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">home</a>
+        <a href="#about" class="nav-link">about me</a>
+        <a href="#skills" class="nav-link">skills</a>
+        <a href="#projects" class="nav-link">projects</a>
+        <a href="#experience" class="nav-link">experience</a>
+        <a href="#contact" class="nav-link">contact</a>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container hero-container">
+        <div class="hero-content reveal">
+          <p class="hero-greeting">Hello, I'm</p>
+          <h1 class="hero-name">MUHAMMAD<br />ABDULLAH SHAHID</h1>
+          <p class="hero-subtitle">
+            <span id="typed-role">FULL-STACK WEB DEVELOPER</span><span class="cursor-blink">|</span>
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary" id="resume-btn">
+              Download Resume
+            </a>
+            <a href="#projects" class="btn btn-outline">
+              View Projects
+            </a>
+          </div>
+
+          <div class="hero-socials">
+            <a href="https://github.com/MuhammadAbdullahShahid546" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
+            </a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Twitter / X">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+              </svg>
+            </a>
+            <a href="mailto:abdullah.shahid@example.com" class="social-icon" aria-label="Email">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual: Blue Geometric Diamond + Code Card + Palette Bar -->
+        <div class="hero-visual reveal">
+          <div class="geometric-shape" aria-hidden="true"></div>
+
+          <div class="code-card">
+            <div class="code-lines">
+              <div class="code-row"><span class="ln">1</span><span><span class="c-kw">class</span> <span class="c-cls">Person</span> {</span></div>
+              <div class="code-row"><span class="ln">2</span><span>&nbsp;&nbsp;<span class="c-fn">constructor</span>() {</span></div>
+              <div class="code-row"><span class="ln">3</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-kw">this</span>.name = <span class="c-str">"Muhammad Abdullah Shahid"</span>;</span></div>
+              <div class="code-row"><span class="ln">4</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-kw">this</span>.traits = [<span class="c-str">"FULL-STACK"</span>, <span class="c-str">"DEV"</span>];</span></div>
+              <div class="code-row"><span class="ln">5</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-kw">this</span>.stack = <span class="c-str">"React · Node · TypeScript"</span>;</span></div>
+              <div class="code-row"><span class="ln">6</span><span>&nbsp;&nbsp;}</span></div>
+              <div class="code-row"><span class="ln">7</span><span>}</span></div>
+            </div>
+          </div>
+
+          <div class="palette-dock" role="group" aria-label="Accent color switcher">
+            <button class="swatch active" data-accent="#5472E4" style="background: #5472E4;" aria-label="Royal Blue theme"></button>
+            <button class="swatch" data-accent="#4F9CF9" style="background: #4F9CF9;" aria-label="Sky Blue theme"></button>
+            <button class="swatch" data-accent="#4361EE" style="background: linear-gradient(135deg, #4361EE, #6C8CFF);" aria-label="Indigo Blue theme"></button>
+            <button class="swatch" data-accent="#2D3142" style="background: #2D3142;" aria-label="Charcoal theme"></button>
+            <button class="swatch" data-accent="#6366F1" style="background: #6366F1;" aria-label="Violet Indigo theme"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section (Slanted Blue Banner + Avatar + 3 Quote Cards) -->
+    <section class="about-section" id="about">
+      <h2 class="about-heading reveal">About Me</h2>
+
+      <div class="about-banner">
+        <div class="container about-banner-inner">
+          <div class="about-avatar reveal">
+            <img src="profile.jpg" alt="Muhammad Abdullah Shahid" />
+          </div>
+
+          <div class="about-bio reveal">
+            <p>
+              Hi, I'm <strong>Muhammad Abdullah Shahid</strong>, a passionate
+              <strong>Full-Stack Web Developer</strong> from Pakistan. I love building clean,
+              responsive websites and practical web applications from scratch — turning ideas into
+              working products using modern frontend and backend technologies.
+            </p>
+            <p>
+              I'm continuously learning, building hands-on projects, and sharpening my
+              problem-solving skills every day. My focus is on writing clean, maintainable code and
+              crafting smooth, user-friendly interfaces.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container about-quotes-wrap">
+        <div class="about-quotes">
+          <div class="quote-card reveal">
+            <p>"Simplicity is the best choice to build something great."</p>
+          </div>
+          <div class="quote-card reveal">
+            <p>"Consistent learning and clean code matter more than shortcuts."</p>
+          </div>
+          <div class="quote-card reveal">
+            <p>"Creativity and curiosity turn ideas into real products."</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">skills</span>
+          <h2 class="section-title">Technologies &amp; Expertise</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="card skill-card reveal">
+            <div class="skill-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3>Frontend Engineering</h3>
+            <p>Pixel-perfect, responsive, and accessible interfaces built for speed.</p>
+            <div class="tag-list">
+              <span class="tag">React / Next.js</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Tailwind CSS</span>
+              <span class="tag">HTML5 &amp; CSS3</span>
+            </div>
+          </div>
+
+          <div class="card skill-card reveal">
+            <div class="skill-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                <line x1="6" y1="18" x2="6.01" y2="18"></line>
+              </svg>
+            </div>
+            <h3>Backend &amp; APIs</h3>
+            <p>Secure, high-throughput REST &amp; GraphQL services with clean architecture.</p>
+            <div class="tag-list">
+              <span class="tag">Node.js / Express</span>
+              <span class="tag">NestJS</span>
+              <span class="tag">Python / FastAPI</span>
+              <span class="tag">JWT / OAuth2</span>
+            </div>
+          </div>
+
+          <div class="card skill-card reveal">
+            <div class="skill-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+              </svg>
+            </div>
+            <h3>Databases</h3>
+            <p>Schema design, indexing, and caching for fast, reliable data access.</p>
+            <div class="tag-list">
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">MongoDB</span>
+              <span class="tag">Redis</span>
+              <span class="tag">Prisma ORM</span>
+            </div>
+          </div>
+
+          <div class="card skill-card reveal">
+            <div class="skill-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+              </svg>
+            </div>
+            <h3>Cloud &amp; DevOps</h3>
+            <p>Containerized deployments, CI/CD pipelines, and production monitoring.</p>
+            <div class="tag-list">
+              <span class="tag">Docker</span>
+              <span class="tag">AWS / Vercel</span>
+              <span class="tag">GitHub Actions</span>
+              <span class="tag">Nginx</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">projects</span>
+          <h2 class="section-title">Featured Work</h2>
+        </div>
+
+        <div class="filter-bar reveal" role="group" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="fullstack">Full-Stack</button>
+          <button class="filter-btn" data-filter="frontend">Frontend</button>
+          <button class="filter-btn" data-filter="backend">Backend / API</button>
+        </div>
+
+        <div class="projects-grid">
+          <article class="card project-card reveal" data-category="fullstack">
+            <div class="project-top">
+              <span class="project-type">Full-Stack SaaS</span>
+              <div class="project-links">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                </a>
+                <a href="https://example.com" target="_blank" rel="noopener noreferrer" aria-label="Live Demo">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">PulseMetrics Analytics</h3>
+            <p class="project-desc">
+              Real-time SaaS analytics dashboard tracking user events, retention funnels, and revenue
+              metrics with WebSocket live updates and role-based access.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Next.js</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Redis</span>
+            </div>
+          </article>
+
+          <article class="card project-card reveal" data-category="fullstack">
+            <div class="project-top">
+              <span class="project-type">E-Commerce Platform</span>
+              <div class="project-links">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                </a>
+                <a href="https://example.com" target="_blank" rel="noopener noreferrer" aria-label="Live Demo">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">NovaCart Commerce</h3>
+            <p class="project-desc">
+              Multi-vendor e-commerce platform featuring Stripe checkout, inventory management,
+              instant search filtering, and an automated admin order portal.
+            </p>
+            <div class="tag-list">
+              <span class="tag">React</span>
+              <span class="tag">Express</span>
+              <span class="tag">MongoDB</span>
+              <span class="tag">Stripe</span>
+            </div>
+          </article>
+
+          <article class="card project-card reveal" data-category="backend">
+            <div class="project-top">
+              <span class="project-type">Developer API</span>
+              <div class="project-links">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                </a>
+                <a href="https://example.com" target="_blank" rel="noopener noreferrer" aria-label="Live Demo">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">ShieldAuth Gateway</h3>
+            <p class="project-desc">
+              High-throughput authentication &amp; rate-limiting microservice supporting JWT rotation,
+              OAuth2 providers, API key scoping, and audit logging.
+            </p>
+            <div class="tag-list">
+              <span class="tag">NestJS</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Redis</span>
+              <span class="tag">Docker</span>
+            </div>
+          </article>
+
+          <article class="card project-card reveal" data-category="frontend">
+            <div class="project-top">
+              <span class="project-type">Productivity App</span>
+              <div class="project-links">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                </a>
+                <a href="https://example.com" target="_blank" rel="noopener noreferrer" aria-label="Live Demo">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">FlowBoard Workspace</h3>
+            <p class="project-desc">
+              Collaborative Kanban &amp; sprint planning interface with keyboard shortcuts, drag-and-drop
+              workflows, and offline-first state synchronization.
+            </p>
+            <div class="tag-list">
+              <span class="tag">React</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Tailwind</span>
+              <span class="tag">Zustand</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section section-alt" id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">experience</span>
+          <h2 class="section-title">Career Journey</h2>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="card timeline-content">
+              <div class="timeline-header">
+                <h3>Full-Stack Web Development</h3>
+                <span class="timeline-date">Present</span>
+              </div>
+              <p class="timeline-company">Personal Projects &amp; Freelance Practice</p>
+              <p class="timeline-desc">
+                Building end-to-end web applications with React, Node.js, and modern databases —
+                focusing on clean APIs, authentication, and responsive UI.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="card timeline-content">
+              <div class="timeline-header">
+                <h3>Frontend &amp; UI Engineering</h3>
+                <span class="timeline-date">Ongoing</span>
+              </div>
+              <p class="timeline-company">Self-Taught &amp; Hands-On Learning</p>
+              <p class="timeline-desc">
+                Designing interactive user interfaces, canvas animations, and component-driven
+                layouts with HTML5, CSS3, JavaScript, and TypeScript.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">contact</span>
+          <h2 class="section-title">Let's Work Together</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="card contact-info reveal">
+            <h3>Get in touch</h3>
+            <p>
+              Looking for a dedicated Full-Stack Web Developer for your next product or team?
+              Send me a message and I'll get back to you promptly.
+            </p>
+
+            <div class="contact-methods">
+              <a href="mailto:abdullah.shahid@example.com" class="contact-item">
+                <span class="contact-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </span>
+                <div>
+                  <span class="contact-label">Email</span>
+                  <span class="contact-value">abdullah.shahid@example.com</span>
+                </div>
+              </a>
+
+              <div class="contact-item">
+                <span class="contact-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </span>
+                <div>
+                  <span class="contact-label">Location</span>
+                  <span class="contact-value">Pakistan · Available Remote</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="card contact-form reveal" id="contact-form">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="Muhammad Ali" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="ali@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Tell me about your project..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-container">
+      <p>&copy; <span id="year"></span> Muhammad Abdullah Shahid. All rights reserved.</p>
+      <a href="#home" class="back-to-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
