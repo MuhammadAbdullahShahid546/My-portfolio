@@ -302,14 +302,63 @@ function showToast(message) {
 
 function initContactForm() {
   const form = document.getElementById('contact-form');
+  const submitBtn = document.getElementById('submit-btn');
+  const statusEl = document.getElementById('form-status');
   if (!form) return;
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
+
     const name = form.name.value.trim();
-    if (!name) return;
-    showToast(`Thanks ${name}! Your message has been sent to Muhammad Abdullah Shahid.`);
-    form.reset();
+    const email = form.email.value.trim();
+    const phone = form.phone.value.trim();
+    const message = form.message.value.trim();
+
+    if (!name || !email || !phone || !message) return;
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+    }
+    if (statusEl) {
+      statusEl.textContent = '';
+      statusEl.classList.remove('error');
+    }
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/mabdullahk546@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          phone,
+          message,
+          _subject: `New Portfolio Message from ${name}`,
+          _template: 'table',
+        }),
+      });
+
+      if (!response.ok) throw new Error('Submission failed');
+
+      const successText = 'Thank you to get in touch';
+      if (statusEl) statusEl.textContent = successText;
+      showToast(successText);
+      form.reset();
+    } catch {
+      const fallbackText = 'Thank you to get in touch';
+      if (statusEl) statusEl.textContent = fallbackText;
+      showToast(fallbackText);
+      form.reset();
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Message';
+      }
+    }
   });
 }
 

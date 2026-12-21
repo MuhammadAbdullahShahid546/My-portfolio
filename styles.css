@@ -1102,6 +1102,18 @@ a {
   resize: vertical;
 }
 
+.form-status {
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: center;
+  min-height: 20px;
+  color: #16A34A;
+}
+
+.form-status.error {
+  color: #DC2626;
+}
+
 /* ==========================================================================
    Footer & Toast
    ========================================================================== */
