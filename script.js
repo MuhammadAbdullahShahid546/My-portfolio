@@ -313,6 +313,115 @@ function initContactForm() {
   });
 }
 
+/* ==========================================================================
+   5. Badges & Certificates Horizontal Peek Carousel
+   ========================================================================== */
+function initCredentialCarousel() {
+  const tabs = document.querySelectorAll('.cred-tab');
+  const tracks = document.querySelectorAll('.peek-track');
+  const tickBar = document.getElementById('tick-bar');
+  const prevBtn = document.getElementById('prev-badge');
+  const nextBtn = document.getElementById('next-badge');
+
+  if (!tabs.length || !tracks.length || !tickBar) return;
+
+  let activeTrack = document.getElementById('badges-track');
+
+  function renderTicks(track) {
+    const cards = track.querySelectorAll('.gc-badge-card');
+    tickBar.innerHTML = '';
+    cards.forEach((card, idx) => {
+      const tick = document.createElement('span');
+      tick.className = idx === 0 ? 'tick active' : 'tick';
+      tick.addEventListener('click', () => {
+        const step = card.offsetWidth + 28;
+        track.scrollTo({ left: idx * step, behavior: 'smooth' });
+      });
+      tickBar.appendChild(tick);
+    });
+  }
+
+  function updateActiveTick(track) {
+    const cards = track.querySelectorAll('.gc-badge-card');
+    const ticks = tickBar.querySelectorAll('.tick');
+    if (!cards.length || !ticks.length) return;
+
+    const step = cards[0].offsetWidth + 28;
+    const activeIdx = Math.min(
+      Math.max(Math.round(track.scrollLeft / step), 0),
+      cards.length - 1
+    );
+
+    ticks.forEach((t, i) => t.classList.toggle('active', i === activeIdx));
+  }
+
+  // Bind scroll, drag-to-scroll & tab events
+  tracks.forEach((track) => {
+    track.addEventListener('scroll', () => {
+      if (track === activeTrack) updateActiveTick(track);
+    });
+
+    // Mouse drag support
+    let isDown = false;
+    let startX = 0;
+    let scrollStart = 0;
+
+    track.addEventListener('mousedown', (e) => {
+      isDown = true;
+      track.classList.add('dragging');
+      startX = e.pageX - track.offsetLeft;
+      scrollStart = track.scrollLeft;
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (!isDown) return;
+      isDown = false;
+      track.classList.remove('dragging');
+    });
+
+    track.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - track.offsetLeft;
+      track.scrollLeft = scrollStart - (x - startX) * 1.2;
+    });
+  });
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.cred;
+      tabs.forEach((t) => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+
+      tracks.forEach((track) => {
+        const match = track.dataset.panel === target;
+        track.classList.toggle('hidden', !match);
+        if (match) {
+          activeTrack = track;
+          track.scrollLeft = 0;
+          renderTicks(track);
+        }
+      });
+    });
+  });
+
+  function scrollByCard(direction) {
+    if (!activeTrack) return;
+    const firstCard = activeTrack.querySelector('.gc-badge-card');
+    const step = firstCard ? firstCard.offsetWidth + 28 : 400;
+    activeTrack.scrollBy({ left: direction * step, behavior: 'smooth' });
+  }
+
+  if (prevBtn) prevBtn.addEventListener('click', () => scrollByCard(-1));
+  if (nextBtn) nextBtn.addEventListener('click', () => scrollByCard(1));
+
+  renderTicks(activeTrack);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const network = new ParticleNetwork('bg-canvas');
   initPaletteSwitcher(network);
@@ -321,6 +430,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveal();
   initProjectFilters();
   initContactForm();
+  initCredentialCarousel();
 
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();

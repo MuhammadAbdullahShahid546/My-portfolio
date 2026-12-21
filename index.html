@@ -158,83 +158,200 @@
       </div>
     </section>
 
-    <!-- Badges & Certificates Section -->
+    <!-- Badges & Certificates Section (Horizontal Peek Carousel) -->
     <section class="section section-alt" id="certificates">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">badges &amp; certificates</span>
-          <h2 class="section-title">Badges &amp; Certificates</h2>
+        <div class="section-header-row reveal">
+          <div class="section-header" style="margin-bottom: 0;">
+            <span class="section-tag">badges &amp; certificates</span>
+            <h2 class="section-title">Badges &amp; Certificates</h2>
+          </div>
+
+          <div class="cred-tabs" role="tablist" aria-label="Credential categories">
+            <button class="cred-tab active" data-cred="badges" role="tab" aria-selected="true">
+              Badges <span class="cred-count">6</span>
+            </button>
+            <button class="cred-tab" data-cred="certs" role="tab" aria-selected="false">
+              Certificates <span class="cred-count">2</span>
+            </button>
+          </div>
         </div>
 
-        <div class="certs-grid">
-          <article class="card cert-card reveal">
-            <div class="cert-top">
-              <div class="skill-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="8" r="7"></circle>
-                  <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
-                </svg>
+        <!-- Tick Progress + Arrow Controls -->
+        <div class="carousel-controls reveal" id="carousel-controls">
+          <div class="tick-bar" id="tick-bar" aria-hidden="true"></div>
+          <div class="carousel-arrows">
+            <button class="arrow-btn" id="prev-badge" aria-label="Previous item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button class="arrow-btn" id="next-badge" aria-label="Next item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-bleed Left-Aligned Peek Carousel Track -->
+      <div class="peek-track-wrapper reveal">
+        <div class="peek-track" id="badges-track" data-panel="badges">
+          <!-- Badge 1 -->
+          <article class="gc-badge-card">
+            <div class="gc-card-inner">
+              <div class="gc-logo">
+                <span class="g-b">G</span><span class="g-r">o</span><span class="g-y">o</span><span class="g-b">g</span><span class="g-g">l</span><span class="g-r">e</span> <span class="gc-cloud">Cloud</span>
               </div>
-              <span class="cert-badge">Certificate</span>
+              <h3 class="gc-title">Scaling with Google Cloud Operations</h3>
+              <div class="gc-check-row">
+                <span class="gc-line"></span>
+                <span class="gc-check">✓</span>
+                <span class="gc-line"></span>
+              </div>
+              <span class="gc-type">COMPLETION BADGE</span>
             </div>
-            <h3>Responsive Web Design</h3>
-            <p>Modern HTML5, CSS3, Flexbox, CSS Grid, and accessible responsive layouts.</p>
-            <div class="cert-footer">
-              <span class="tag">Verified Credential</span>
-              <span class="cert-issuer">Web Fundamentals</span>
+            <div class="gc-meta">
+              <h4>Scaling with Google Cloud Operations</h4>
+              <p>Earned Dec 15, 2026 EST</p>
             </div>
           </article>
 
-          <article class="card cert-card reveal">
-            <div class="cert-top">
-              <div class="skill-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
-                </svg>
+          <!-- Badge 2 -->
+          <article class="gc-badge-card">
+            <div class="gc-card-inner">
+              <div class="gc-logo">
+                <span class="g-b">G</span><span class="g-r">o</span><span class="g-y">o</span><span class="g-b">g</span><span class="g-g">l</span><span class="g-r">e</span> <span class="gc-cloud">Cloud</span>
               </div>
-              <span class="cert-badge">Badge</span>
+              <h3 class="gc-title">Trust and Security with Google Cloud</h3>
+              <div class="gc-check-row">
+                <span class="gc-line"></span>
+                <span class="gc-check">✓</span>
+                <span class="gc-line"></span>
+              </div>
+              <span class="gc-type">COMPLETION BADGE</span>
             </div>
-            <h3>JavaScript &amp; Problem Solving</h3>
-            <p>Core ES6+ JavaScript, DOM manipulation, async workflows, and data structures.</p>
-            <div class="cert-footer">
-              <span class="tag">Skill Badge</span>
-              <span class="cert-issuer">Frontend Track</span>
+            <div class="gc-meta">
+              <h4>Trust and Security with Google Cloud</h4>
+              <p>Earned Dec 15, 2026 EST</p>
             </div>
           </article>
 
-          <article class="card cert-card reveal">
-            <div class="cert-top">
-              <div class="skill-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="3" y="4" width="18" height="14" rx="2"></rect>
-                  <line x1="8" y1="21" x2="16" y2="21"></line>
-                  <line x1="12" y1="18" x2="12" y2="21"></line>
-                </svg>
+          <!-- Badge 3 -->
+          <article class="gc-badge-card">
+            <div class="gc-card-inner">
+              <div class="gc-logo">
+                <span class="g-b">G</span><span class="g-r">o</span><span class="g-y">o</span><span class="g-b">g</span><span class="g-g">l</span><span class="g-r">e</span> <span class="gc-cloud">Cloud</span>
               </div>
-              <span class="cert-badge">Certificate</span>
+              <h3 class="gc-title">Modernize Infrastructure and Applications with Google Cloud</h3>
+              <div class="gc-check-row">
+                <span class="gc-line"></span>
+                <span class="gc-check">✓</span>
+                <span class="gc-line"></span>
+              </div>
+              <span class="gc-type">COMPLETION BADGE</span>
             </div>
-            <h3>Full-Stack Web Development</h3>
-            <p>End-to-end web apps with React, Node.js, REST APIs, and database integration.</p>
-            <div class="cert-footer">
-              <span class="tag">Completion</span>
-              <span class="cert-issuer">Full-Stack Track</span>
+            <div class="gc-meta">
+              <h4>Modernize Infrastructure and Applications with Google Cloud</h4>
+              <p>Earned Dec 15, 2026 EST</p>
             </div>
           </article>
 
-          <article class="card cert-card reveal">
-            <div class="cert-top">
-              <div class="skill-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                </svg>
+          <!-- Badge 4 -->
+          <article class="gc-badge-card">
+            <div class="gc-card-inner">
+              <div class="gc-logo">
+                <span class="g-b">G</span><span class="g-r">o</span><span class="g-y">o</span><span class="g-b">g</span><span class="g-g">l</span><span class="g-r">e</span> <span class="gc-cloud">Cloud</span>
               </div>
-              <span class="cert-badge">Badge</span>
+              <h3 class="gc-title">Innovating with Google Cloud Artificial Intelligence</h3>
+              <div class="gc-check-row">
+                <span class="gc-line"></span>
+                <span class="gc-check">✓</span>
+                <span class="gc-line"></span>
+              </div>
+              <span class="gc-type">COMPLETION BADGE</span>
             </div>
-            <h3>Git &amp; Version Control</h3>
-            <p>Branching workflows, pull requests, collaborative repositories, and GitHub Pages.</p>
-            <div class="cert-footer">
-              <span class="tag">Skill Badge</span>
-              <span class="cert-issuer">Developer Tools</span>
+            <div class="gc-meta">
+              <h4>Innovating with Google Cloud Artificial Intelligence</h4>
+              <p>Earned Dec 15, 2026 EST</p>
+            </div>
+          </article>
+
+          <!-- Badge 5 -->
+          <article class="gc-badge-card">
+            <div class="gc-card-inner">
+              <div class="gc-logo">
+                <span class="g-b">G</span><span class="g-r">o</span><span class="g-y">o</span><span class="g-b">g</span><span class="g-g">l</span><span class="g-r">e</span> <span class="gc-cloud">Cloud</span>
+              </div>
+              <h3 class="gc-title">Exploring Data Transformation with Google Cloud</h3>
+              <div class="gc-check-row">
+                <span class="gc-line"></span>
+                <span class="gc-check">✓</span>
+                <span class="gc-line"></span>
+              </div>
+              <span class="gc-type">COMPLETION BADGE</span>
+            </div>
+            <div class="gc-meta">
+              <h4>Exploring Data Transformation with Google Cloud</h4>
+              <p>Earned Dec 15, 2026 EST</p>
+            </div>
+          </article>
+
+          <!-- Badge 6 -->
+          <article class="gc-badge-card">
+            <div class="gc-card-inner">
+              <div class="gc-logo">
+                <span class="g-b">G</span><span class="g-r">o</span><span class="g-y">o</span><span class="g-b">g</span><span class="g-g">l</span><span class="g-r">e</span> <span class="gc-cloud">Cloud</span>
+              </div>
+              <h3 class="gc-title">Digital Transformation with Google Cloud</h3>
+              <div class="gc-check-row">
+                <span class="gc-line"></span>
+                <span class="gc-check">✓</span>
+                <span class="gc-line"></span>
+              </div>
+              <span class="gc-type">COMPLETION BADGE</span>
+            </div>
+            <div class="gc-meta">
+              <h4>Digital Transformation with Google Cloud</h4>
+              <p>Earned Dec 15, 2026 EST</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Certificates Panel (Shown when Certificates tab is clicked) -->
+        <div class="peek-track hidden" id="certs-track" data-panel="certs">
+          <article class="gc-badge-card">
+            <div class="gc-card-inner">
+              <div class="gc-logo"><span class="gc-cloud" style="color: var(--accent); font-weight: 700;">Web Fundamentals</span></div>
+              <h3 class="gc-title">Responsive Web Design &amp; Modern CSS</h3>
+              <div class="gc-check-row">
+                <span class="gc-line"></span>
+                <span class="gc-check">✓</span>
+                <span class="gc-line"></span>
+              </div>
+              <span class="gc-type">CERTIFICATE</span>
+            </div>
+            <div class="gc-meta">
+              <h4>Responsive Web Design</h4>
+              <p>HTML5, CSS3, Flexbox &amp; Grid</p>
+            </div>
+          </article>
+
+          <article class="gc-badge-card">
+            <div class="gc-card-inner">
+              <div class="gc-logo"><span class="gc-cloud" style="color: var(--accent); font-weight: 700;">Full-Stack Track</span></div>
+              <h3 class="gc-title">Full-Stack Web Application Development</h3>
+              <div class="gc-check-row">
+                <span class="gc-line"></span>
+                <span class="gc-check">✓</span>
+                <span class="gc-line"></span>
+              </div>
+              <span class="gc-type">CERTIFICATE</span>
+            </div>
+            <div class="gc-meta">
+              <h4>Full-Stack Web Development</h4>
+              <p>React, Node.js &amp; Databases</p>
             </div>
           </article>
         </div>
