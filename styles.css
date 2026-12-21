@@ -791,6 +791,19 @@ a {
   color: var(--text-muted);
 }
 
+.cert-emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cert-sub {
+  font-size: 0.88rem;
+  color: #5F6368;
+  font-weight: 500;
+  margin-top: -6px;
+}
+
 /* ==========================================================================
    Projects Section
    ========================================================================== */
